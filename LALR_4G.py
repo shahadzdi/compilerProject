@@ -435,9 +435,9 @@ def process_grammar(grammar_data):
                 print(f"      - [shift/reduce] in LALR-state '{st}' on symbol '{sym}': shift={shift}, reduce={reduce}")
             else:
                 print(f"      - {c}")
-        # if we eant it to stop parsing these 2 statemets will be executed:
-        #print("    -> Skipping this grammar and continuing with next.\n")
-        #return  # skip parsing testcases for this grammar
+        # if we want it to continue parsing, these 2 statemets will be comments:
+        print("    -> Skipping this grammar and continuing with next.\n")
+        return  # skip parsing testcases for this grammar
 
     symbols = grammar_data['terminals'] + grammar_data['non_terminals']
     print_table(final_table, "FINAL LALR TABLE", symbols)
@@ -462,3 +462,4 @@ if __name__ == "__main__":
     process_grammar(GRAMMAR_3)
 
     process_grammar(GRAMMAR_conf)
+
