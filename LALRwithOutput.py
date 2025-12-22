@@ -293,7 +293,11 @@ def merge_by_core_auto(lr1_states):
     cores = {}
     for sid, items in lr1_states.items():
         core = frozenset(it.core() for it in items)
-        cores.setdefault(core, []).append(sid)
+        #cores.setdefault(core, []).append(sid)
+        if core not in cores:
+                cores[core] = []  # أنشئ قائمة جديدة
+        cores[core].append(sid) # أضف الرقم 3 مثلاً
+
 
     lalr_collection = {}
     lr1_to_lalr = {}
@@ -511,3 +515,4 @@ if __name__ == "__main__":
     process_grammar(GRAMMAR_3)
 
     process_grammar(GRAMMAR_conf)
+
